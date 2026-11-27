@@ -1,69 +1,211 @@
-import Image from "next/image";
+
+import React from "react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+
+      {/* Hero Section */}
+      <section className="bg-primary text-white py-5">
+        <div className="container">
+          <div className="row align-items-center g-4 py-4">
+
+            <div className="col-12 col-md-6">
+              <h1 className="display-4 fw-bold">
+                Welcome to Shop Ease
+              </h1>
+
+              <p className="lead mt-3">
+                Discover amazing products at great prices.
+                Shop your favourites from the comfort of your home.
+              </p>
+<Link href="/products" className="btn btn-light btn-lg mt-3">
+  Shop Now
+</Link>
+            </div>
+
+            <div className="col-12 col-md-6">
+              <img
+                src="https://i.pinimg.com/1200x/be/c9/89/bec9896e299b993efd15cd56a78dde57.jpg"
+                alt="Online Shopping"
+                className="img-fluid rounded shadow"
+              />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Categories Section */}
+      <section className="container py-5">
+
+        <div className="text-center mb-4">
+          <h2 className="fw-bold">Shop By Categories</h2>
+          <p className="text-muted">
+            Explore our popular shopping categories.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="row g-4 text-center">
+
+          <div className="col-6 col-md-3">
+            <div className="card h-100 shadow-sm border-0 p-3">
+              <h1>👕</h1>
+              <h5 className="fw-bold">Fashion</h5>
+              <p className="text-muted">Trendy clothing</p>
+            </div>
+          </div>
+
+          <div className="col-6 col-md-3">
+            <div className="card h-100 shadow-sm border-0 p-3">
+              <h1>💻</h1>
+              <h5 className="fw-bold">Electronics</h5>
+              <p className="text-muted">Latest gadgets</p>
+            </div>
+          </div>
+
+          <div className="col-6 col-md-3">
+            <div className="card h-100 shadow-sm border-0 p-3">
+              <h1>💍</h1>
+              <h5 className="fw-bold">Jewellery</h5>
+              <p className="text-muted">Beautiful accessories</p>
+            </div>
+          </div>
+
+          <div className="col-6 col-md-3">
+            <div className="card h-100 shadow-sm border-0 p-3">
+              <h1>🏠</h1>
+              <h5 className="fw-bold">Home</h5>
+              <p className="text-muted">Home essentials</p>
+            </div>
+          </div>
+
         </div>
-      </main>
+      </section>
+
+      {/* Featured Products */}
+      <section className="bg-light py-5">
+        <div className="container">
+
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 className="fw-bold">Featured Products</h2>
+              <p className="text-muted mb-0">
+                Discover our latest collections.
+              </p>
+            </div>
+
+            <Link href="/products" className="btn btn-outline-primary">
+              View All
+            </Link>
+          </div>
+
+          <div className="row g-4">
+
+            {/* Product 1 */}
+            <div className="col-6 col-md-4 col-lg-3">
+              <div className="card h-100 shadow-sm border-0">
+                <img
+                  src="https://i.pinimg.com/1200x/5f/bc/4d/5fbc4dbc3b2c1f3881ae54b6c985fb49.jpg"
+                  className="card-img-top p-3"
+                  alt="Backpack"
+                  style={{ height: "220px", objectFit: "contain" }}
+                />
+
+                <div className="card-body text-center">
+                  <h6 className="fw-bold">Backpack</h6>
+                  <p className="text-primary fw-bold">$109.95</p>
+
+                  <Link href="/products" className="btn btn-primary btn-sm w-100">
+                    View Products
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Product 2 */}
+            <div className="col-6 col-md-4 col-lg-3">
+              <div className="card h-100 shadow-sm border-0">
+                <img
+                  src="https://i.pinimg.com/736x/b8/a0/4e/b8a04eaafcdf5e81e4281c51b9830780.jpg"
+                  className="card-img-top p-3"
+                  alt="Men's Jacket"
+                  style={{ height: "220px", objectFit: "contain" }}
+                />
+
+                <div className="card-body text-center">
+                  <h6 className="fw-bold">Men's Jacket</h6>
+                  <p className="text-primary fw-bold">$55.99</p>
+
+                  <Link href="/products" className="btn btn-primary btn-sm w-100">
+                    View Products
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Product 3 */}
+            <div className="col-6 col-md-4 col-lg-3">
+              <div className="card h-100 shadow-sm border-0">
+                <img
+                  src="https://i.pinimg.com/736x/4f/bd/f3/4fbdf318f5b6bba4951fbbdb2d9af956.jpg"
+                  className="card-img-top p-3"
+                  alt="Gold Ring"
+                  style={{ height: "220px", objectFit: "contain" }}
+                />
+
+                <div className="card-body text-center">
+                  <h6 className="fw-bold">Gold Ring</h6>
+                  <p className="text-primary fw-bold">$695.00</p>
+
+                  <Link href="/products" className="btn btn-primary btn-sm w-100">
+                    View Products
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Product 4 */}
+            <div className="col-6 col-md-4 col-lg-3">
+              <div className="card h-100 shadow-sm border-0">
+                <img
+                  src="https://i.pinimg.com/736x/c6/08/f8/c608f81df228383597fe68da8857fc85.jpg"
+                  className="card-img-top p-3"
+                  alt="Monitor"
+                  style={{ height: "220px", objectFit: "contain" }}
+                />
+
+                <div className="card-body text-center">
+                  <h6 className="fw-bold">Monitor</h6>
+                  <p className="text-primary fw-bold">$599.99</p>
+
+                  <Link href="/products" className="btn btn-primary btn-sm w-100">
+                    View Products
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Shopping Banner */}
+      <section className="container py-5">
+        <div className="bg-dark text-white text-center rounded p-5">
+          <h2 className="fw-bold">Enjoy Your Shopping Experience!</h2>
+
+          <p className="text-white-50 mt-3">
+            Find everything you need in one place with Shop Ease.
+          </p>
+
+          <Link href="/products" className="btn btn-primary btn-lg mt-2">
+            Start Shopping
+          </Link>
+        </div>
+      </section>
+
     </div>
   );
 }
