@@ -11,13 +11,7 @@ export default class ProductService extends ServiceBase {
       this.getUrl("/products")
     );
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch products");
-    }
-
-    const products: Product[] = await response.json();
-
-    return products;
+    return respone.json();
   }
 
 
